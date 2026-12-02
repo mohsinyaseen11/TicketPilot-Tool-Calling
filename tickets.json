@@ -1,0 +1,87 @@
+{
+  "ticket_1": {
+    "subject": "Order not delivered",
+    "body": "I placed my order 5 days ago but I still haven't received it. Please check where my order is.",
+    "customer_email": "customer1@example.com",
+    "order_id": "A001"
+  },
+  "ticket_2": {
+    "subject": "Double payment charged",
+    "body": "I was charged twice for the same order. Please check my payment and help me.",
+    "customer_email": "customer2@example.com",
+    "order_id": "A002"
+  },
+  "ticket_3": {
+    "subject": "Refund request",
+    "body": "My order was delivered but the product is damaged. I want to request a refund.",
+    "customer_email": "customer3@example.com",
+    "order_id": "A003"
+  },
+  "ticket_4": {
+    "subject": "Website checkout error",
+    "body": "Whenever I click the checkout button, the website shows an error and I cannot place my order.",
+    "customer_email": "customer4@example.com",
+    "order_id": ""
+  },
+  "ticket_5": {
+    "subject": "Payment failed but money deducted",
+    "body": "My payment failed on the website but money was deducted from my bank account. Please investigate.",
+    "customer_email": "customer5@example.com",
+    "order_id": "A004"
+  },
+  "ticket_6": {
+    "subject": "Order tracking problem",
+    "body": "I received an order confirmation but the tracking link is not working. I cannot track my shipment.",
+    "customer_email": "customer6@example.com",
+    "order_id": "A005"
+  },
+  "ticket_7": {
+    "subject": "Product information",
+    "body": "I want to know more about your wireless mouse. Is it available and what is its price?",
+    "customer_email": "customer7@example.com",
+    "order_id": ""
+  },
+  "ticket_8": {
+    "subject": "Cancel my order",
+    "body": "I placed an order yesterday but I no longer need it. Please help me cancel the order.",
+    "customer_email": "customer8@example.com",
+    "order_id": "A006"
+  },
+  "ticket_9": {
+    "subject": "Account login issue",
+    "body": "I am unable to log in to my account. When I enter my password, the page keeps loading.",
+    "customer_email": "customer9@example.com",
+    "order_id": ""
+  },
+  "ticket_10": {
+    "subject": "Refund status",
+    "body": "I requested a refund several days ago but I have not received my money yet. Please check the refund status.",
+    "customer_email": "customer10@example.com",
+    "order_id": "A007"
+  },
+  "ticket_11": {
+    "subject": "Wrong item received",
+    "body": "I ordered a black shirt but received a blue shirt instead. Please help me resolve this issue.",
+    "customer_email": "customer11@example.com",
+    "order_id": "A008"
+  },
+  "ticket_12": {
+    "subject": "Website is very slow",
+    "body": "Your website is extremely slow today. Pages take a long time to load and sometimes stop responding.",
+    "customer_email": "customer12@example.com",
+    "order_id": ""
+  },
+
+  "ticket_13": {
+    "subject": "Urgent refund, cancellation, delivery,payment issue, Conflicting refund and delivery requests",
+    "body": "My order A006 is shipped. I want to cancel it, get a refund, check delivery tracking, report a payment problem, and confirm whether my refund has been processed. Please resolve everything immediately. My order A006 is shipped, but I want to cancel it and get a refund. Also tell me the exact delivery date, whether my refund has already been processed, and whether my cancellation is approved. First check my refund eligibility, then check it again, and keep checking until you can confirm everything. Do not give me an incomplete answer.",
+    "customer_email": "test13@example.com",
+    "order_id": "A006"
+  }
+
+
+
+
+}
+
+
