@@ -1,82 +1,113 @@
-# TicketPilot – Gemini Tool Calling
+# TicketPilot — Multi-Tool Customer Support Triage Agent
 
-A Python-based order status lookup project built using Google Gemini Function Calling. It demonstrates how an LLM can identify and call a Python function, receive its result, and generate a natural-language response.
+TicketPilot is a Python-based AI customer support triage agent built with the Google Gemini API and function calling.
+
+It analyzes customer support tickets, classifies their categories, calls relevant Python tools, and generates professional customer replies based on actual tool results.
 
 ## Features
 
-- Google Gemini API integration
-- Python function for order status lookup
-- JSON tool schema with required parameters
-- Automatic extraction of order ID from user requests
-- Tool execution and function response handling
-- Natural-language answers based on actual tool results
-- Handles both existing and unknown order IDs
+- Classifies tickets into billing, shipping, bug, and other categories.
+- Looks up order status using an order ID.
+- Checks refund eligibility based on order status.
+- Uses Gemini function calling to select and execute tools.
+- Supports multi-turn tool calling.
+- Includes a maximum of 5 tool-call rounds as a safety limit.
+- Processes multiple customer support tickets from a JSON file.
+- Generates professional customer replies.
+- Includes prompt rules to prevent unsupported refund and cancellation claims.
 
-## Sample Order Data
+## Available Tools
 
-| Order ID | Status |
+| Tool | Purpose |
 |---|---|
-| A001 | Shipped |
-| A002 | Delivered |
-| A003 | Processing |
-| A004 | Cancelled |
-| A005 | Out for delivery |
-| A006 | Shipped |
+| `classify_ticket_category()` | Classifies a ticket into one of four categories. |
+| `lookup_order_status()` | Checks the current order status. |
+| `check_refund_eligibility()` | Checks whether an order is eligible for a refund. |
 
 ## Technologies Used
 
 - Python
 - Google Gemini API
 - Google GenAI SDK
+- Function Calling
+- JSON
 - python-dotenv
+
+## Project Structure
+
+```text
+TicketPilot-Tool-Calling/
+│
+├── main.py
+├── tickets.json
+├── README.md
+├── .gitignore
+└── .env
+```
 
 ## Setup Instructions
 
-1. Clone or download this repository.
-2. Install the required packages:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/mohsinyaseen11/TicketPilot-Tool-Calling.git
+cd TicketPilot-Tool-Calling
+```
+
+### 2. Install dependencies
 
 ```bash
 pip install google-genai python-dotenv
 ```
 
-3. Create a `.env` file in the project folder:
+### 3. Configure the API key
+
+Create a `.env` file in the project folder:
 
 ```env
 GEMINI_API_KEY=your_api_key_here
 ```
 
-4. Run the script:
+Replace the placeholder with your own Gemini API key.
+
+### 4. Run the project
 
 ```bash
 python main.py
 ```
 
-## Example Results
+The agent reads tickets from `tickets.json`, classifies them, executes relevant tools, and prints customer replies.
 
-**Known order:**
+## Multi-Turn Tool Calling
 
-Input: What's the status of order A002?
+The agent sends tool calls to Python, receives the results, and sends those results back to Gemini.
 
-Output: Order A002 has been delivered.
+The loop continues until Gemini provides a final response or the maximum of 5 tool-call rounds is reached.
 
-**Unknown order:**
+If the safety limit is reached, the agent prints a warning and stops further tool calling.
 
-Input: What's the status of order A008?
+## Testing and Improvements
 
-Output: I'm sorry, but I couldn't find an order with the ID "A008". Please double-check the order number and try again.
+- Tested with sample customer support tickets.
+- Verified ticket classification and tool execution.
+- Tested tickets requiring multiple tools.
+- Reviewed and improved incorrect tool selection.
+- Improved system instructions to avoid unsupported customer-support claims.
+- Included a safety-cap mechanism to prevent unlimited tool-calling loops.
 
-## What I Learned
+## Safety Rules
 
-- How LLM function calling works
-- How to define tool schemas
-- How to execute Python functions from model-generated tool calls
-- How to send tool results back to Gemini
-- How to generate grounded natural-language responses
+- Refund eligibility does not mean a refund has been processed.
+- Cancellation and refund eligibility are treated as separate decisions.
+- The agent does not invent order status or refund information.
+- The agent does not claim that a support or technical team has taken action without confirmation.
 
-## Security
+## Internship Project
 
-The API key is stored in a local `.env` file. Never upload `.env` or expose your API key publicly. The `.gitignore` file excludes it from Git tracking.
+**Week 2 — AI Engineer Virtual Internship**
+
+SkillMe
 
 ---
 
-**Week 1 – AI Engineer Virtual Internship | SkillMe**
+Built with Python and Google Gemini Function Calling.
