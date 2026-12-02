@@ -1,27 +1,27 @@
 # TicketPilot — Multi-Tool Customer Support Triage Agent
 
-TicketPilot is a Python-based AI customer support triage agent built with the Google Gemini API and function calling.
+TicketPilot is a Python-based AI customer support triage agent built using the Google Gemini API and function calling.
 
-It analyzes customer support tickets, classifies their categories, calls relevant Python tools, and generates professional customer replies based on actual tool results.
+It analyzes customer support tickets, classifies their categories, selects relevant Python tools, and generates professional customer replies based on actual tool results.
 
 ## Features
 
-- Classifies tickets into billing, shipping, bug, and other categories.
+- Classifies tickets into four categories: billing, shipping, bug, and other.
 - Looks up order status using an order ID.
 - Checks refund eligibility based on order status.
 - Uses Gemini function calling to select and execute tools.
 - Supports multi-turn tool calling.
 - Includes a maximum of 5 tool-call rounds as a safety limit.
 - Processes multiple customer support tickets from a JSON file.
-- Generates professional customer replies.
-- Includes prompt rules to prevent unsupported refund and cancellation claims.
+- Generates professional and context-aware customer replies.
+- Uses system prompt rules to prevent unsupported refund, cancellation, and technical-support claims.
 
 ## Available Tools
 
 | Tool | Purpose |
 |---|---|
-| `classify_ticket_category()` | Classifies a ticket into one of four categories. |
-| `lookup_order_status()` | Checks the current order status. |
+| `classify_ticket_category()` | Classifies a ticket into billing, shipping, bug, or other. |
+| `lookup_order_status()` | Retrieves the current order status using an order ID. |
 | `check_refund_eligibility()` | Checks whether an order is eligible for a refund. |
 
 ## Technologies Used
@@ -41,73 +41,109 @@ TicketPilot-Tool-Calling/
 ├── main.py
 ├── tickets.json
 ├── README.md
-├── .gitignore
-└── .env
+└── .gitignore
 ```
+
+**Note:** The `.env` file is created locally and is not included in the public repository because it contains the private API key.
 
 ## Setup Instructions
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/mohsinyaseen11/TicketPilot-Tool-Calling.git
+
 cd TicketPilot-Tool-Calling
 ```
 
-### 2. Install dependencies
+### 2. Install Dependencies
 
 ```bash
 pip install google-genai python-dotenv
 ```
 
-### 3. Configure the API key
+### 3. Configure the Gemini API Key
 
-Create a `.env` file in the project folder:
+Create a `.env` file in the project folder.
+
+Add your Gemini API key:
 
 ```env
 GEMINI_API_KEY=your_api_key_here
 ```
 
-Replace the placeholder with your own Gemini API key.
+Replace `your_api_key_here` with your actual Gemini API key.
 
-### 4. Run the project
+**Important:** Never upload your `.env` file or expose your API key on GitHub.
+
+### 4. Run the Project
 
 ```bash
 python main.py
 ```
 
-The agent reads tickets from `tickets.json`, classifies them, executes relevant tools, and prints customer replies.
+The agent reads customer tickets from `tickets.json`, classifies each ticket, executes relevant tools, and prints the final customer replies.
 
 ## Multi-Turn Tool Calling
 
-The agent sends tool calls to Python, receives the results, and sends those results back to Gemini.
+TicketPilot uses Gemini function calling to interact with Python tools.
 
-The loop continues until Gemini provides a final response or the maximum of 5 tool-call rounds is reached.
+The workflow:
 
-If the safety limit is reached, the agent prints a warning and stops further tool calling.
+1. Gemini receives a customer support ticket.
+2. Gemini determines the ticket category and required tools.
+3. Python executes the requested functions.
+4. Tool results are sent back to Gemini.
+5. Gemini uses the results to prepare a customer reply.
+6. The process continues until Gemini returns a final response or the safety limit is reached.
+
+## Safety Cap
+
+The agent includes a maximum limit of **5 tool-call rounds**.
+
+```python
+while response.function_calls and i < 5:
+```
+
+If the agent continues requesting tools after reaching the limit, it prints a warning and stops further tool calling.
+
+This mechanism helps prevent unlimited tool-calling loops.
 
 ## Testing and Improvements
 
-- Tested with sample customer support tickets.
-- Verified ticket classification and tool execution.
+The project was tested using sample customer support tickets.
+
+Testing and improvements included:
+
+- Tested ticket classification across different support categories.
+- Verified order status lookup.
+- Verified refund eligibility checks.
 - Tested tickets requiring multiple tools.
-- Reviewed and improved incorrect tool selection.
-- Improved system instructions to avoid unsupported customer-support claims.
-- Included a safety-cap mechanism to prevent unlimited tool-calling loops.
+- Manually reviewed incorrect category and tool selections.
+- Improved system instructions to prevent unnecessary refund-tool calls.
+- Improved responses to avoid unsupported claims about technical teams.
+- Implemented a maximum 5-round safety cap.
+- Tested the safety-cap guard using a controlled simulation.
+
+**Testing note:** The controlled safety-cap simulation verifies the 5-round guard logic. It is separate from a live Gemini API test of an agent reaching all five rounds.
 
 ## Safety Rules
 
-- Refund eligibility does not mean a refund has been processed.
-- Cancellation and refund eligibility are treated as separate decisions.
-- The agent does not invent order status or refund information.
+- The agent does not invent order IDs or order statuses.
+- Refund eligibility does not mean a refund has been approved or processed.
+- The agent does not promise refunds or provide unsupported processing timelines.
+- Order cancellation and refund eligibility are treated as separate decisions.
 - The agent does not claim that a support or technical team has taken action without confirmation.
+- The agent only drafts customer replies and does not send messages or emails.
 
 ## Internship Project
 
-**Week 2 — AI Engineer Virtual Internship**
-
-SkillMe
+**Program:** AI Engineer Virtual Internship  
+**Organization:** SkillMe  
+**Project:** Week 2 — Multi-Tool Triage Agent
 
 ---
 
-Built with Python and Google Gemini Function Calling.
+Built with Python, Google Gemini API, and Function Calling.
+
+GitHub Repository: https://github.com/mohsinyaseen11/TicketPilot-Tool-Calling
