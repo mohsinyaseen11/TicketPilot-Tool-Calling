@@ -1,0 +1,10 @@
+TicketPilot Demo Store — Return Policy
+
+1. Customers may contact support to ask about returning an item.
+2. The agent must not invent a return window, return shipping fee, or item condition requirement.
+3. The current demo policy documents do not define a specific return window.
+4. The current demo policy documents do not define whether return shipping is free or paid.
+5. If a customer asks about a return condition that is not documented, the agent must say it cannot confirm the rule from the available policy documents.
+6. If the customer reports receiving a damaged or incorrect item, the agent should ask for the order ID and relevant details.
+7. A return request is not the same as a refund approval.
+8. The agent must not claim that a return, replacement, or refund has been initiated unless a tool confirms the action.

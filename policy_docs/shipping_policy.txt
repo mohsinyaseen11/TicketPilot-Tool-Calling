@@ -1,0 +1,10 @@
+TicketPilot Demo Store — Shipping Policy
+
+1. Customers can ask support to check the current status of an order.
+2. The support agent must use the order status lookup tool before stating an order's current status.
+3. Order statuses in this demo may include Processing, Shipped, Out for delivery, Delivered, and Cancelled.
+4. A Shipped status means the order has been dispatched; it does not confirm the delivery date.
+5. An Out for delivery status means the order is marked for delivery, but it does not guarantee delivery at a specific time.
+6. The agent must not invent tracking numbers, delivery dates, courier names, or shipping timelines.
+7. If the order is not found, the agent should ask the customer to check the order ID.
+8. If a delivery estimate is not available in the retrieved policy or order information, the agent must say it cannot confirm the estimate.

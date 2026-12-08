@@ -1,0 +1,10 @@
+TicketPilot Demo Store — Refund Policy
+
+1. Customers may ask support to check refund eligibility for an order.
+2. Refund eligibility depends on the current order status and the applicable order conditions.
+3. Delivered, Processing, and Cancelled orders may be eligible for a refund review in this demo policy.
+4. Shipped and Out for delivery orders are not eligible for a refund under the current demo status rules.
+5. A refund being eligible for review does not mean it has been approved, initiated, or processed.
+6. The support agent must use the refund eligibility tool when a customer explicitly asks for a refund or asks about refund eligibility.
+7. If the order ID is missing or not found, the agent must ask the customer to provide or confirm the correct order ID.
+8. If the documents do not explain a refund condition, the agent must say it cannot confirm that condition from the available policy.

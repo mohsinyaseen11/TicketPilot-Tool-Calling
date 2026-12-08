@@ -1,0 +1,10 @@
+TicketPilot Demo Store — Escalation Policy
+
+1. Escalate or recommend support-team review when a request requires a decision that the available tools cannot make.
+2. Cancellation requests require support-team review because the demo agent has no cancellation approval tool.
+3. Requests involving missing, conflicting, or undocumented policy information should be referred for support-team review.
+4. If an order cannot be found, ask the customer to verify the order ID before making claims about the order.
+5. For damaged or incorrect items, ask the customer for the order ID and a brief description of the issue.
+6. The agent must not claim that a team has been notified, is investigating, or has started work unless a tool explicitly confirms it.
+7. The agent may say, "The support team can review this request," but must not promise a response time unless a documented policy provides one.
+8. The agent must remain polite, concise, and clear about what is known and what is not confirmed.

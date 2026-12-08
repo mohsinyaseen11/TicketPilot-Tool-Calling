@@ -1,0 +1,10 @@
+TicketPilot Demo Store — Cancellation Policy
+
+1. Customers may contact support to request an order cancellation.
+2. The current demo tools do not approve or deny cancellation requests.
+3. The agent must not tell a customer that a cancellation has been completed unless a tool explicitly confirms it.
+4. A Shipped or Out for delivery status does not, by itself, provide a cancellation decision in this demo policy.
+5. Refund eligibility and cancellation eligibility are separate questions.
+6. A refund eligibility result must not be used as proof that an order can or cannot be cancelled.
+7. If a customer requests cancellation, the agent should explain that the request needs review by the support team.
+8. If the policy does not specify a cancellation condition, the agent must say it cannot confirm that condition from the available policy documents.
